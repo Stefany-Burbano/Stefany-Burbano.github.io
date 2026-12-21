@@ -8,6 +8,29 @@
 
   <link rel="stylesheet" href="assets/css/main.css" />
   <script defer src="assets/js/main.js"></script>
+  <style>
+.navlinks a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.teaching .courses {
+  margin: 0 auto;
+  padding: 5px 0 0 20px;
+  max-width: 630px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  list-style-type: disc;
+}
+.courses li { padding-left: 4px; }
+.courses li + li { margin-top: 9px; }
+.courses li::marker { color: var(--accent); }
+.courses time { font-variant-numeric: tabular-nums; }
+.courses .name { white-space: nowrap; }
+@media (max-width: 550px) {
+  .courses .coordinator { display: block; }
+  .courses li + li { margin-top: 13px; }
+}
+  </style>
 </head>
 
 <body>
@@ -24,7 +47,7 @@
         <nav id="navLinks" class="navlinks" aria-label="Primary navigation">
           <a href="index.html">About</a>
           <a href="research.html">Research</a>
-          <a href="teaching.html">Teaching</a>
+          <a href="teaching.html" aria-current="page">Teaching</a>
           <a href="cv.html">CV</a>
 
           <button id="themeToggle" class="themebtn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
@@ -41,28 +64,13 @@
     <div class="container">
       <h1 class="page-title">Teaching</h1>
 
-      <div class="content">
-        <div class="section-block">
-          <h2>Courses</h2>
-          <div class="hr"></div>
-
-          <details class="paper">
-            <summary>
-              <span>Financing Emerging Markets</span>
-              <span class="paper-meta">TA · Prof. Piet Eichholtz</span>
-            </summary>
-            <div class="paper-body">
-              <p>
-                Placeholder description. Add term/year, responsibilities, and any materials (slides/exercises).
-              </p>
-              <div class="paper-links">
-                <a href="#" target="_blank" rel="noopener">Materials (placeholder)</a>
-              </div>
-            </div>
-          </details>
-        </div>
-
-        <div class="site-footer">© Stefany Burbano</div>
+      <div class="content teaching">
+        <ul class="courses">
+          <li><time datetime="2024">2024</time> – <strong>Financing Emerging Markets</strong>, <span class="coordinator">course coordinator: <span class="name">Piet Eichholtz</span></span></li>
+          <li><time datetime="2024">2024</time> – <strong>Finance</strong>, <span class="coordinator">course coordinator: <span class="name">Rob Bauer</span></span></li>
+          <li><time datetime="2025">2025</time> – <strong>Finance</strong>, <span class="coordinator">course coordinator: <span class="name">Rob Bauer</span></span></li>
+          <li><time datetime="2026">2026</time> – <strong>Financing Emerging Markets</strong>, <span class="coordinator">course coordinator: <span class="name">Kimon Ivanov</span></span></li>
+        </ul>
       </div>
     </div>
   </main>
