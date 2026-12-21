@@ -8,6 +8,242 @@
 
   <link rel="stylesheet" href="assets/css/main.css?v=20260217" />
   <script defer src="assets/js/main.js?v=20260217"></script>
+  <style>
+/* Research page only */
+.navlinks a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.research .section-title { margin: 0 0 6px; line-height: 1.5; }
+.research .hr { margin: 0; }
+.study { padding: 27px 0 29px; }
+.study + .study { border-top: 1px solid var(--border); }
+.study-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(275px, 33%);
+  align-items: start;
+  gap: clamp(24px, 4vw, 46px);
+}
+.study h3 {
+  font-size: 20px;
+  line-height: 1.36;
+  margin: 0;
+  text-wrap: pretty;
+}
+.study .paper-coauthors { margin: 8px 0 12px; line-height: 1.5; }
+.study p { line-height: 1.62; text-wrap: pretty; margin: 0; }
+.study .presentation {
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 9px 0;
+  padding-left: 12px;
+  border-left: 2px solid currentColor;
+}
+.presentation time { font-weight: 700; }
+.presentation a, .study-panel a { text-underline-offset: 3px; }
+.study-actions {
+  display:flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 22px;
+  row-gap: 6px;
+  margin-top: 13px;
+}
+.study button, .research dialog button {
+  appearance: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.study-actions button, .study-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent);
+  line-height: 1.4;
+  padding: 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.study-actions button::after {
+  content: "";
+  width: 5px; height: 5px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.study-actions button[aria-expanded=true]::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.study-actions button:hover, .study-actions a:hover { text-decoration-thickness: 2px; }
+.study-actions svg { width: 13px; height: 13px; }
+.study-figure { margin: 0; text-align:center; }
+.study-figure .enlarge {
+  display: block;
+  width: 100%;
+  color: var(--accent);
+  cursor: zoom-in;
+}
+.enlarge img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 217px;
+  object-fit: contain;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: white;
+}
+.enlarge:hover img { border-color: var(--accent); }
+.enlarge span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 7px;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.enlarge svg { flex: 0 0 14px; width: 14px; height: 14px; }
+.enlarge:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.study-panel {
+  margin-top: 18px;
+  padding: 0 0 0 17px;
+  border-left: 2px solid var(--border);
+  font-size: 15.5px;
+  max-width: 88ch;
+}
+.study-panel ul { margin: 0; list-style: none; padding: 0; }
+.study-panel li {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0,1fr);
+  line-height: 1.55;
+  gap: 8px;
+  margin-top: 9px;
+}
+.study-panel li:first-child { margin-top: 0; }
+.study-panel li b { color: var(--accent); }
+.study-panel .place { display: block; color: var(--muted); font-size: 14px; }
+.study-panel a { color: var(--accent); }
+.research dialog {
+  background: var(--bg);
+  color: var(--text);
+  width: min(855px, calc(100vw - 28px));
+  max-width: none;
+  max-height: 94dvh;
+  border: none;
+  border-radius: 8px;
+  padding: 19px 24px 23px;
+  margin: auto;
+  overflow: auto;
+}
+.research dialog::backdrop { background: rgba(3, 10, 25, .72); }
+body:has(.research dialog[open]) { overflow: hidden; }
+.figure-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.figure-heading h2 { font-size: 18px; line-height: 1.4; margin: 0; }
+.research dialog .close-figure {
+  flex: 0 0 36px;
+  height: 36px;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.close-figure svg { width: 23px; height: 23px; }
+.research dialog img { display: block; margin: 14px auto; width: 100%; max-height: 62vh; object-fit: contain; background: white; }
+.research dialog p { font-size: 14.5px; line-height: 1.55; margin: 0; }
+.research .site-footer { border-top: 1px solid var(--border); }
+.research :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; box-shadow: none; }
+@media (max-width: 760px) {
+  .study { padding: 22px 0; }
+  .study-row { display: flex; flex-direction: column; gap: 18px; }
+  .study h3 { font-size: 19px; }
+  .study-figure { align-self: center; width: min(100%, 400px); }
+  .enlarge img { max-height: none; }
+  .study-actions { column-gap: 19px; }
+  .study-actions button, .study-actions a { padding-block: 8px; }
+  .research dialog { padding: 12px 14px 18px; }
+  .study-panel { padding-left: 12px; }
+  .study-panel li { grid-template-columns: 2.6em minmax(0, 1fr); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Earlier research */
+#prior-research { margin-top: 16px; }
+.prior-paper {
+  display: grid;
+  grid-template-columns: 63px minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 21px 0 18px;
+}
+.prior-paper + .prior-paper { border-top: 1px solid var(--border); }
+.prior-year {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+.prior-paper h3 { margin: 0; font-size: 17.5px; line-height: 1.45; text-wrap: pretty; }
+.prior-paper p { margin: 0; }
+.prior-paper .paper-coauthors { margin-top: 5px; line-height: 1.55; text-wrap: pretty; }
+.prior-source { font-size: 14.5px; line-height: 1.55; padding-top: 4px; }
+.prior-actions {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 22px;
+  align-items: start;
+  margin-top: 5px;
+}
+.prior-actions details { display: contents; }
+.prior-actions summary, .prior-actions a {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.45;
+  cursor: pointer;
+  padding: 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  justify-self: start;
+}
+.prior-actions summary { grid-column:1; grid-row:1; list-style:none; }
+.prior-actions summary::-webkit-details-marker { display:none; }
+.prior-actions a { grid-column:2; grid-row:1; }
+.prior-actions summary::after {
+  content: ""; width: 5px; height: 5px;
+  border: solid currentColor; border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.prior-actions details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.prior-actions svg { width:13px; height:13px; flex-shrink:0; }
+.prior-actions a:hover, .prior-actions summary:hover { text-decoration-thickness: 2px; }
+.prior-actions details::details-content { grid-column:1 / -1; grid-row:2; }
+.prior-summary {
+  grid-column: 1 / -1;
+  max-width: 85ch;
+  margin: 9px 0 4px;
+  padding-left: 16px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  border-left: 2px solid var(--border);
+}
+.prior-summary .original-title { margin-top: 7px; color: var(--muted); font-size: 14px; }
+@media (max-width: 650px) {
+  .prior-paper { display:block; padding: 19px 0 16px; }
+  .prior-year { display:block; font-size: 14px; margin-bottom: 5px; }
+  .prior-actions { column-gap: 16px; }
+  .prior-actions summary, .prior-actions a { padding-block: 9px; }
+}
+  </style>
 </head>
 
 <body>
@@ -21,7 +257,7 @@
 
         <nav id="navLinks" class="navlinks" aria-label="Primary navigation">
           <a href="index.html">About</a>
-          <a href="research.html">Research</a>
+          <a href="research.html" aria-current="page">Research</a>
           <a href="teaching.html">Teaching</a>
           <a href="cv.html">CV</a>
 
@@ -32,80 +268,237 @@
       </div>
     </div>
 
-    <div class="banner-caption">Riohacha - Colombia</div>
+    <div class="banner-caption">Madrid - Spain</div>
   </header>
 
   <main class="page">
     <div class="container">
       <h1 class="page-title">Research</h1>
 
-      <div class="content">
-        <!-- Work in progress -->
-        <div class="section-title">Work in progress</div>
+      <div class="content research">
+        <h2 class="section-title">Working papers</h2>
         <div class="hr"></div>
 
-        <div class="paper-block">
-          <div class="paper-title">Climate Risk and the Insurability of Commercial Real Estate</div>
-          <details class="paper">
-            <summary>Abstract</summary>
-            <div class="paper-abstract">
-              <p><strong>Placeholder:</strong> paste your abstract here.</p>
+        <article class="study" id="insurance" aria-labelledby="insurance-title">
+          <div class="study-row">
+            <div class="study-copy">
+              <h3 id="insurance-title" class="paper-title">Climate Risk and the Insurability of Commercial Real Estate</h3>
+              
+              <div class="paper-coauthors">with Rogier Holtermans and Nils Kok</div>
+              <p>After a hurricane, insurance costs account for a larger share of operating expenses at exposed U.S. commercial properties. The increase is smaller for properties managed by firms with geographically diversified portfolios.</p>
+              <div class="study-actions">
+                <button type="button" aria-expanded="false" aria-controls="insurance-abstract">Abstract</button>
+                <button type="button" aria-expanded="false" aria-controls="insurance-presentations">Presentations</button>
+                <a href="https://ssrn.com/abstract=7401579" target="_blank" rel="noopener noreferrer">Paper on SSRN<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              </div>
+              <div class="study-panel" id="insurance-abstract" hidden>
+                <p>Insurance costs for commercial real estate in the U.S. have risen sharply in recent years. We study how physical climate risk, in particular hurricanes, is related to the cost of insuring commercial properties. We combine property-level operating statements with detailed data on hurricanes, FEMA flood maps, and forward-looking climate risk scores. Using a stacked difference-in-differences design around 24 hurricanes that made landfall in the U.S. between 2010 and 2023, we find that exposed properties are associated with increases of 1.2–1.7 percentage points in the insurance expense ratio, around 20% relative to the sample mean. These increases are larger for properties hit by hurricane-force winds and for assets managed by geographically concentrated managers, while they are much smaller for assets owned by highly diversified managers.</p>
+              </div>
+              <div class="study-panel" id="insurance-presentations" hidden>
+                <ul>
+                    <li><b>2025</b><span>AREUEA Annual International Conference<span class="place">Barcelona, Spain</span></span></li>
+                    <li><b>2025</b><span>4th Annual LAUrban Meeting<span class="place">São Paulo, Brazil</span></span></li>
+                    <li><b>2025</b><span>Dutch Sustainable Finance Workshop<span class="place">Rotterdam, Netherlands · Poster session</span></span></li>
+                </ul>
+              </div>
             </div>
-          </details>
-          <div class="plot-placeholder">Plot placeholder (upload a figure later)</div>
-        </div>
+            <figure class="study-figure">
+              <button type="button" class="enlarge" aria-label="Enlarge figure: Figure 1. Growth in insurance expenses" aria-haspopup="dialog"
+                      data-heading="Year-on-year growth in commercial property insurance expenses" data-note="Figure 1. Each quarter, we calculate the year-on-year change in nominal insurance expenses for each property. The solid line shows the mean growth rate across properties and the dashed line shows the median.">
+                <img src="assets/img/insurance-growth.png" width="755" height="595" alt="Mean and median year-on-year growth in commercial property insurance expenses from 2009 to 2024. Both measures rise sharply in 2023 and slow in 2024.">
+                <span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18M5.5 8h5M8 5.5v5"/></svg> Figure 1. Growth in insurance expenses</span>
+              </button>
+            </figure>
+          </div>
+        </article>
 
-        <div class="paper-block">
-          <div class="paper-title">Are climate related risks priced in corporate loan interest rates?</div>
-          <details class="paper">
-            <summary>Abstract</summary>
-            <div class="paper-abstract">
-              <p><strong>Placeholder:</strong> paste your abstract here.</p>
+        <article class="study" id="corporate-credit" aria-labelledby="corporate-credit-title">
+          <div class="study-row">
+            <div class="study-copy">
+              <h3 id="corporate-credit-title" class="paper-title">How extreme weather events affect corporate lending in the euro area</h3>
+              <p class="presentation"><time datetime="2027-01-04">January 4, 2027</time> · I will present this paper at the <a href="https://www.aeaweb.org/conference/2027/program/1918" target="_blank" rel="noopener noreferrer" aria-label="ASSA Annual Meeting, Credit Markets and Insurance session programme">ASSA Annual Meeting</a> in Washington, DC.</p>
+              <div class="paper-coauthors">with Mark Sanders, Robert Vermeulen, and Lu Zhang</div>
+              <p>New corporate lending falls by about 7.6% in the month of a flood relative to unaffected regions. After a brief rebound, lending is about 15% lower nine to twelve months later.</p>
+              <div class="study-actions">
+                <button type="button" aria-expanded="false" aria-controls="corporate-credit-abstract">Abstract</button>
+                <button type="button" aria-expanded="false" aria-controls="corporate-credit-presentations">Presentations</button>
+                
+              </div>
+              <div class="study-panel" id="corporate-credit-abstract" hidden>
+                <p>We show how floods and droughts affect corporate lending volumes and pricing in the euro area. We match monthly AnaCredit loan records to climate shocks for 606 NUTS 3 regions in 19 countries from September 2018 to December 2025. Using local projections in a difference-in-differences framework, we find that new lending falls by approximately 7.6% in the month of a flood relative to unaffected regions. After a brief rebound in the second month, new lending is about 15% lower in months nine through twelve. Average interest rates on new loans show no statistically significant response to floods. Following droughts, we find little evidence of a sustained change in either aggregate lending volumes or average rates. The sectoral estimates show a persistent contraction in lending to manufacturers after floods, while the clearest decline after droughts occurs in agriculture.</p>
+              </div>
+              <div class="study-panel" id="corporate-credit-presentations" hidden>
+                <ul>
+                    <li><b>2027</b><span><a href="https://www.aeaweb.org/conference/2027/program/1918" target="_blank" rel="noopener noreferrer">ASSA Annual Meeting</a> · Credit Markets and Insurance<span class="place">January 4 · Washington, DC · Lightning round, 8:00–10:00 a.m. EST · Marriott Marquis, Treasury</span></span></li>
+                    <li><b>2026</b><span>AREUEA Annual International Conference<span class="place">Medellín, Colombia</span></span></li>
+                    <li><b>2026</b><span>BSE Summer Forum · Financial Shocks, Channels, and Macro Outcomes<span class="place">Barcelona, Spain</span></span></li>
+                </ul>
+              </div>
             </div>
-          </details>
-          <div class="plot-placeholder">Plot placeholder (upload a figure later)</div>
-        </div>
+            <figure class="study-figure">
+              <button type="button" class="enlarge" aria-label="Enlarge figure: New corporate lending after a flood" aria-haspopup="dialog"
+                      data-heading="New corporate lending after a flood" data-note="Figure 3(a). The line shows the estimated percentage change in new loan volume in flood-affected regions relative to unaffected regions. The red dashed line marks the month of the flood. The shaded bands show 68% and 90% confidence intervals.">
+                <img src="assets/img/lending-floods.png" width="830" height="603" alt="New loan volumes fall in the month of a flood, briefly rebound and then decline by about 15% late in the first year.">
+                <span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5 18 18M5.5 8h5M8 5.5v5"/></svg> New corporate lending after a flood</span>
+              </button>
+            </figure>
+          </div>
+        </article>
 
-        <!-- Working papers -->
-        <div class="section-title" style="margin-top:30px;">Working papers</div>
-        <div class="hr"></div>
-
-        <div class="paper-block">
-          <div class="paper-title">The effect of a bank liquidity shock on the performance of firms</div>
-          <div class="paper-coauthors">with J. Carranza</div>
-          <details class="paper">
-            <summary>Abstract</summary>
-            <div class="paper-abstract">
-              <p><strong>Placeholder:</strong> paste your abstract here.</p>
-              <p>
-                Link: <a href="https://econpapers.repec.org/paper/col000092/019138.htm" target="_blank" rel="noopener">
-                  EconPapers
-                </a>
-              </p>
+        <section id="prior-research" aria-labelledby="prior-title">
+          <h2 class="section-title" id="prior-title">Research before my PhD</h2>
+          <div class="hr"></div>
+          <article class="prior-paper" id="prior-94" aria-labelledby="prior-94-title">
+            <time class="prior-year" datetime="2020">2020</time>
+            <div class="prior-citation">
+              <h3 id="prior-94-title">Credit and real effects in Colombia, 2000–2017: Evidence with microdata</h3>
+              <p class="paper-coauthors">with Martha López, Juan Esteban Carranza, Camilo Bohórquez-Peñuela, Anderson Grajales-Olarte, Mauricio Pinzón and José Pulido</p>
+              <p class="prior-source"><cite lang="es">Ensayos sobre Política Económica</cite>, No. 94 · Banco de la República</p>
+              <div class="prior-actions">
+                <details>
+                  <summary>Summary</summary>
+                  <div class="prior-summary">
+                    <p>We trace how changes in the supply of bank credit affected Colombian firms between 2000 and 2017. One such change came in 2014, when an international bond index increased the weight of Colombian government debt. Banks gained liquidity, and firms increased their borrowing and investment.</p>
+                    <p class="original-title">Original title · <cite lang="es">Crédito y efectos reales en Colombia 2000–2017: evidencia con microdatos</cite></p>
+                  </div>
+                </details>
+                <a href="https://investiga.banrep.gov.co/en/espe94" target="_blank" rel="noopener noreferrer" aria-label="Article in Spanish · Credit and real effects in Colombia, 2000–2017: Evidence with microdata">Article in Spanish<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              </div>
             </div>
-          </details>
-        </div>
+          </article>
 
-        <div class="paper-block">
-          <div class="paper-title">Interest rate dispersion in commercial loans</div>
-          <div class="paper-coauthors">with Vargas, R. and Velez, J.S.</div>
-          <details class="paper">
-            <summary>Abstract</summary>
-            <div class="paper-abstract">
-              <p><strong>Placeholder:</strong> paste your abstract here.</p>
-              <p>
-                Link: <a href="https://www.banrep.gov.co/es/publicaciones/informe-especial-interes-rate-dispersion-commercial-loans"
-                         target="_blank" rel="noopener">
-                  Banco de la República
-                </a>
-              </p>
+          <article class="prior-paper" id="prior-1133" aria-labelledby="prior-1133-title">
+            <time class="prior-year" datetime="2020">2020</time>
+            <div class="prior-citation">
+              <h3 id="prior-1133-title">The effect of a bank liquidity shock on the performance of firms</h3>
+              <p class="paper-coauthors">with Juan Esteban Carranza</p>
+              <p class="prior-source"><cite lang="es">Borradores de Economía</cite>, No. 1133 · Banco de la República</p>
+              <div class="prior-actions">
+                <details>
+                  <summary>Summary</summary>
+                  <div class="prior-summary">
+                    <p>When demand for Colombian government bonds rose unexpectedly, some banks sold more bonds than others. We use firms’ existing banking relationships to identify how the resulting increase in lending affected their performance. Firms that gained access to more credit increased sales, mainly through greater capital investment.</p>
+                    
+                  </div>
+                </details>
+                <a href="https://investiga.banrep.gov.co/es/content/effect-bank-liquidity-shock-performance-firms" target="_blank" rel="noopener noreferrer" aria-label="Paper · The effect of a bank liquidity shock on the performance of firms">Paper<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              </div>
             </div>
-          </details>
-        </div>
+          </article>
 
+          <article class="prior-paper" id="prior-1088" aria-labelledby="prior-1088-title">
+            <time class="prior-year" datetime="2019">2019</time>
+            <div class="prior-citation">
+              <h3 id="prior-1088-title">Interest rate dispersion in commercial loans</h3>
+              <p class="paper-coauthors">with Andrés Vargas and Juan Sebastián Vélez</p>
+              <p class="prior-source"><cite lang="es">Borradores de Economía</cite>, No. 1088 · Banco de la República</p>
+              <div class="prior-actions">
+                <details>
+                  <summary>Summary</summary>
+                  <div class="prior-summary">
+                    <p>Why do Colombian manufacturers pay different interest rates on commercial loans? We use loan data from 2005 to 2013 to examine how borrowing costs vary with firm, bank and market characteristics. We distinguish differences in the cost of serving borrowers from differences in their ability to negotiate rates.</p>
+                    
+                  </div>
+                </details>
+                <a href="https://investiga.banrep.gov.co/es/content/interest-rate-dispersion-commercial-loans" target="_blank" rel="noopener noreferrer" aria-label="Paper · Interest rate dispersion in commercial loans">Paper<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="prior-paper" id="prior-925" aria-labelledby="prior-925-title">
+            <time class="prior-year" datetime="2016">2016</time>
+            <div class="prior-citation">
+              <h3 id="prior-925-title">The vertical structure of Colombian manufacturing, 1990–2013</h3>
+              
+              <p class="prior-source"><cite lang="es">Borradores de Economía</cite>, No. 925 · Banco de la República</p>
+              <div class="prior-actions">
+                <details>
+                  <summary>Summary</summary>
+                  <div class="prior-summary">
+                    <p>I examine how Colombian manufacturers changed the mix of activities they carried out in-house and those they outsourced. Sectors that became less vertically integrated purchased more services and spent less on wages. Firms were especially likely to outsource labour-intensive tasks.</p>
+                    <p class="original-title">Original title · <cite lang="es">Estructura vertical de la industria manufacturera colombiana entre 1990–2013</cite></p>
+                  </div>
+                </details>
+                <a href="https://www.banrep.gov.co/es/borrador-925" target="_blank" rel="noopener noreferrer" aria-label="Paper in Spanish · The vertical structure of Colombian manufacturing, 1990–2013">Paper in Spanish<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="prior-paper" id="prior-751" aria-labelledby="prior-751-title">
+            <time class="prior-year" datetime="2013">2013</time>
+            <div class="prior-citation">
+              <h3 id="prior-751-title">The size and vertical structure of Colombia’s industrial production chain since 1990</h3>
+              <p class="paper-coauthors">with Juan Esteban Carranza</p>
+              <p class="prior-source"><cite lang="es">Borradores de Economía</cite>, No. 751 · Banco de la República</p>
+              <div class="prior-actions">
+                <details>
+                  <summary>Summary</summary>
+                  <div class="prior-summary">
+                    <p>We measure the contribution of the full industrial production chain to Colombia’s economy. Factories accounted for a shrinking share of the value created along that chain as they outsourced more activities. The chain as a whole maintained its share of total output after 2000.</p>
+                    <p class="original-title">Original title · <cite lang="es">Tamaño y estructura vertical de la cadena de producción industrial colombiana desde 1990</cite></p>
+                  </div>
+                </details>
+                <a href="https://www.banrep.gov.co/es/borrador-751" target="_blank" rel="noopener noreferrer" aria-label="Paper in Spanish · The size and vertical structure of Colombia’s industrial production chain since 1990">Paper in Spanish<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 12 4M4 4h8v8"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <dialog id="research-figure" aria-labelledby="figure-title" aria-describedby="figure-note">
+          <div class="figure-heading">
+            <h2 id="figure-title"></h2>
+            <button type="button" class="close-figure" aria-label="Close figure" autofocus>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M5 5l14 14M19 5 5 19"/>
+              </svg>
+            </button>
+          </div>
+          <img alt="">
+          <p id="figure-note"></p>
+        </dialog>
         <div class="site-footer">© Stefany Burbano</div>
       </div>
     </div>
   </main>
+  <script>
+(() => {
+  const box = document.getElementById("research-figure");
+  const closeButton = box.querySelector(".close-figure");
+  const heading = box.querySelector("h2");
+  const image = box.querySelector("img");
+  const note = box.querySelector("p");
+
+  for (const study of document.querySelectorAll(".study")) {
+    const buttons = study.querySelectorAll(".study-actions button");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        for (const other of buttons) {
+          const show = other === button && open;
+          other.setAttribute("aria-expanded", String(show));
+          document.getElementById(other.getAttribute("aria-controls")).hidden = !show;
+        }
+      });
+    }
+    const enlarge = study.querySelector(".enlarge");
+    enlarge.addEventListener("click", () => {
+      const original = enlarge.querySelector("img");
+      image.src = original.src;
+      image.alt = original.alt;
+      heading.textContent = enlarge.dataset.heading;
+      note.textContent = enlarge.dataset.note;
+      box.showModal();
+      closeButton.focus();
+    });
+  }
+  closeButton.addEventListener("click", () => box.close());
+  box.addEventListener("click", event => {
+    if (event.target !== box) return;
+    const rect = box.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) box.close();
+  });
+})();
+  </script>
 </body>
 </html>
