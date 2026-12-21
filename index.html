@@ -7,6 +7,34 @@
   <title>Stefany Burbano — About</title>
 
   <link rel="stylesheet" href="assets/css/main.css?v=20260217" />
+  <style>
+    /* Homepage-specific additions to the shared layout */
+    .about-grid > div, .center-block { min-width: 0; }
+    .section-title { line-height: 1.4; }
+    .interests { font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
+    .paper-title { line-height: 1.5; text-wrap: pretty; }
+    .paper-coauthors { line-height: 1.55; }
+    .hr + article.paper-block { border-top: 0; padding-top: 0; }
+
+    .presentation {
+      color: var(--accent);
+      font-size: 15px;
+      line-height: 1.55;
+      margin: 9px 0 7px;
+      padding-left: 12px;
+      border-left: 2px solid currentColor;
+      text-wrap: pretty;
+    }
+    .presentation time { font-weight: 700; }
+    .presentation a { text-decoration: underline; text-underline-offset: 3px; }
+
+    .center-block { overflow-wrap: anywhere; }
+    html.dark .logo { filter: none; opacity: 1; }
+
+    @media (max-width: 980px) {
+      .about-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
   <script defer src="assets/js/main.js?v=20260217"></script>
 </head>
 
@@ -32,7 +60,7 @@
       </div>
     </div>
 
-    <div class="banner-caption">Quindio - Colombia</div>
+    <div class="banner-caption">Quindío - Colombia</div>
   </header>
 
   <main class="page">
@@ -47,45 +75,38 @@
 
           <div>
             <div class="section-heading">Welcome!</div>
-            <p>
-              I am a PhD candidate at the School of Business and Economics of Maastricht University (Netherlands)
-              and fellow at De Nederlandsche Bank.
-            </p>
-            <p>
-              My research interests involve climate finance, banking, insurance and industrial organization.
-            </p>
-
-            <div class="section-title">Work in progress</div>
+            <p>I am a PhD candidate in Finance at Maastricht University, affiliated with the Maastricht Real Estate Center, and a PhD fellow in the Financial Stability Division at De Nederlandsche Bank.</p>
+            <p>My research examines how physical climate risks affect financial markets and the allocation of capital. In particular, I study how extreme weather events influence the cost of insurance, the availability of credit, and the ability of financial institutions to absorb and transmit economic shocks.</p>
+            <p>Before starting my PhD, I worked as an economist at Banco de la República, the Central Bank of Colombia. I hold a Research Master’s degree in Economic Analysis from Universidad Carlos III de Madrid.</p>
+            <h2 class="section-title">Research interests</h2>
+            <p class="interests">Climate Finance · Banking · Insurance · Real Estate · Industrial Organization</p>
+            <h2 class="section-title">Work in progress</h2>
             <div class="hr"></div>
 
-            <!-- Paper 1 -->
-            <div class="paper-block">
-              <div class="paper-title">Climate Risk and the Insurability of Commercial Real Estate</div>
+            <article class="paper-block">
+              <h3 class="paper-title">Climate Risk and the Insurability of Commercial Real Estate</h3>
+              <div class="paper-coauthors">with Rogier Holtermans and Nils Kok</div>
               <details class="paper">
                 <summary>Abstract</summary>
-                <div class="paper-abstract">
-                  <p><strong>Placeholder:</strong> paste your abstract here.</p>
-                </div>
+                <div class="paper-abstract"><p>Insurance costs for commercial real estate in the U.S. have risen sharply in recent years. We study how physical climate risk, in particular hurricanes, is related to the cost of insuring commercial properties. We combine property-level operating statements with detailed data on hurricanes, FEMA flood maps, and forward-looking climate risk scores. Using a stacked difference-in-differences design around 24 hurricanes that made landfall in the U.S. between 2010 and 2023, we find that exposed properties are associated with increases of 1.2–1.7 percentage points in the insurance expense ratio, around 20% relative to the sample mean. These increases are larger for properties hit by hurricane-force winds and for assets managed by geographically concentrated managers, while they are much smaller for assets owned by highly diversified managers.</p></div>
               </details>
-            </div>
-
-            <!-- Paper 2 -->
-            <div class="paper-block">
-              <div class="paper-title">Are climate related risks priced in corporate loan interest rates?</div>
+            </article>
+            <article class="paper-block" id="corporate-credit">
+              <h3 class="paper-title">How extreme weather events affect corporate lending in the euro area</h3>
+              <p class="presentation"><time datetime="2027-01-04">January 4, 2027</time> · I will present this paper at the <a href="https://www.aeaweb.org/conference/2027/program/1918" target="_blank" rel="noopener noreferrer" aria-label="ASSA Annual Meeting, Credit Markets and Insurance session programme">ASSA Annual Meeting</a> in Washington, DC.</p>
+              <div class="paper-coauthors">with Mark Sanders, Robert Vermeulen, and Lu Zhang</div>
               <details class="paper">
                 <summary>Abstract</summary>
-                <div class="paper-abstract">
-                  <p><strong>Placeholder:</strong> paste your abstract here.</p>
-                </div>
+                <div class="paper-abstract"><p>We show how floods and droughts affect corporate lending volumes and pricing in the euro area. We match monthly AnaCredit loan records to climate shocks for 606 NUTS 3 regions in 19 countries from September 2018 to December 2025. Using local projections in a difference-in-differences framework, we find that new lending falls by approximately 7.6% in the month of a flood relative to unaffected regions. After a brief rebound in the second month, new lending is about 15% lower in months nine through twelve. Average interest rates on new loans show no statistically significant response to floods. Following droughts, we find little evidence of a sustained change in either aggregate lending volumes or average rates. The sectoral estimates show a persistent contraction in lending to manufacturers after floods, while the clearest decline after droughts occurs in agriculture.</p></div>
               </details>
-            </div>
+            </article>
           </div>
         </div>
 
         <!-- Bottom logos row -->
         <div class="logo-row">
           <div>
-            <img class="logo" src="assets/img/logo-um.png" alt="Maastricht University" />
+            <img class="logo" src="assets/img/logo-um.jpeg" alt="Maastricht University" />
           </div>
 
           <div class="center-block">
@@ -96,7 +117,7 @@
           </div>
 
           <div>
-            <img class="logo" src="assets/img/logo-mcre.png" alt="Maastricht Center for Real Estate" />
+            <img class="logo" src="assets/img/logo-mcre.jpg" alt="Maastricht Center for Real Estate" />
           </div>
         </div>
 
